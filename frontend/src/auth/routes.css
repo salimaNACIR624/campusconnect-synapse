@@ -1,0 +1,4 @@
+.session-loading {
+  width: min(calc(100% - var(--space-8)), var(--page-max-width));
+  margin: var(--space-4) auto;
+}

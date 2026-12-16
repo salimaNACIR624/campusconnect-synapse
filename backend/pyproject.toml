@@ -1,0 +1,26 @@
+[tool.black]
+line-length = 88
+target-version = ["py312"]
+extend-exclude = '''
+/(\.venv|staticfiles)/
+'''
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+extend-exclude = [".venv", "staticfiles"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "DJ"]
+
+[tool.ruff.lint.per-file-ignores]
+# Migrations générées par Django : textes d'aide longs non découpables par black.
+"*/migrations/*" = ["E501"]
+# Données de démonstration (textes et URL longs).
+"core/management/commands/seed_demo.py" = ["E501"]
+"core/management/commands/demo_photos.py" = ["E501"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-ra"

@@ -1,0 +1,335 @@
+/* Catalogue public des événements (US04). Uniquement des variables de
+   tokens.css ; règles d'accessibilité : docs/design-tokens.md, section 3. */
+.catalogue {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  max-width: var(--page-max-width);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-4) var(--space-16);
+}
+
+.catalogue__title {
+  font-size: var(--font-size-title);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.1;
+}
+
+.catalogue__title:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Étiquettes visibles, texte noir sur le fond crème */
+.catalogue__label {
+  margin-bottom: var(--space-2);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+
+
+
+
+
+
+.catalogue__input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+/* Boutons teal : texte blanc de 16 px minimum, graisse semi-grasse (section 3) */
+.catalogue__button {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: var(--radius-button);
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+  font: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+
+
+.catalogue__chip {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+}
+
+/* Catégorie choisie : teal + texte blanc, et aria-pressed pour les lecteurs
+   d'écran (l'état ne repose pas sur la seule couleur : bordure d'action). */
+.catalogue__chip[aria-pressed="true"] {
+  border-color: var(--color-action);
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+}
+
+.catalogue__input:focus-visible,
+.catalogue__button:focus-visible,
+.catalogue__chip:focus-visible,
+.catalogue__page-button:focus-visible,
+.catalogue__reset:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.catalogue__muted,
+.catalogue__status {
+  color: var(--color-text-muted);
+}
+
+.catalogue__status:empty {
+  display: none;
+}
+
+/* Erreur : bordure épaisse + « Erreur : … » + bouton (jamais la couleur seule) */
+.catalogue__alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+  padding: var(--space-4) var(--space-6);
+  border: var(--border-width-error) solid var(--color-danger);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-danger);
+  font-weight: var(--font-weight-medium);
+}
+
+.catalogue__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+/* Lien teal sur carte blanche : contraste 4,5:1 accepté (section 3) */
+.catalogue__reset {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target-min);
+  color: var(--color-brand-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+/* Lien de retour sur le fond crème : texte noir souligné (pas de petit texte
+   teal sur le fond de page, section 3) */
+.catalogue__back {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--touch-target-min);
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+  text-decoration: underline;
+}
+
+.catalogue__back:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Page de détail provisoire : date, lieu et places, texte noir sur blanc */
+.event-detail__facts {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.event-detail__facts dt {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+.event-detail__facts dd {
+  margin: 0;
+  color: var(--color-text);
+  font-weight: var(--font-weight-semibold);
+}
+
+.catalogue__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-6);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.catalogue__grid > li > .event-card {
+  height: 100%;
+}
+
+.catalogue__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/* Boutons blancs à texte noir sur le fond crème */
+.catalogue__page-button {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-button);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.catalogue__page-button:disabled {
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.catalogue__page {
+  color: var(--color-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Filtre de jour venu de l'accueil (?du=&au=) */
+.catalogue__day-filter {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-4);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-accent);
+  font-weight: var(--font-weight-semibold);
+}
+
+.catalogue__day-clear {
+  display: inline-grid;
+  place-items: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: var(--color-dark);
+  cursor: pointer;
+}
+
+.catalogue__day-clear .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.catalogue__day-clear:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.catalogue__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.catalogue__search-row {
+  display: flex;
+  width: 100%;
+}
+
+.catalogue__input {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.catalogue__input::placeholder {
+  color: var(--color-placeholder);
+  opacity: 1;
+}
+
+.catalogue__filter-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .catalogue__filter-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+.catalogue__select,
+.catalogue__date-input {
+  width: 100%;
+  min-height: var(--control-height);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.catalogue__select {
+  appearance: none;
+  padding-right: var(--space-8);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%231f2421' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--space-4) center;
+}
+
+/* Boutons teal : texte blanc de 16 px minimum, graisse semi-grasse (section 3) */
+.catalogue__button {
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-6);
+  border: none;
+  border-radius: var(--radius-button);
+  background-color: var(--color-action);
+  color: var(--color-on-action);
+  font: inherit;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  cursor: pointer;
+}
+
+.catalogue__input:focus-visible,
+.catalogue__select:focus-visible,
+.catalogue__date-input:focus-visible,
+.catalogue__button:focus-visible,
+.catalogue__page-button:focus-visible,
+.catalogue__reset:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-action);
+  outline-offset: var(--focus-ring-offset);
+}
